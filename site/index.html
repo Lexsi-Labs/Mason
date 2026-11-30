@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mason by Lexsi Labs</title>
+<meta name="description" content="The coding harness for open models. Mason adapts to your model, keeps long tasks on track and checks the work.">
+<meta name="theme-color" content="#060C0D">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lexsi Labs">
+<meta property="og:title" content="Mason by Lexsi Labs">
+<meta property="og:description" content="The coding harness for open models. Mason adapts to your model, keeps long tasks on track and checks the work.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Mason by Lexsi Labs">
+<meta name="twitter:description" content="The coding harness for open models. Mason adapts to your model, keeps long tasks on track and checks the work.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2 -2 14 14' shape-rendering='crispEdges'%3E%3Crect x='-2' y='-2' width='14' height='14' rx='2.5' fill='%23060C0D'/%3E%3Cpath fill='%23F96039' d='M0 0h2v1H0zM1 1h2v2H1zM2 3h2v1H2zM3 4h2v1H3zM2 5h2v1H2zM1 6h2v2H1zM0 8h2v1H0z'/%3E%3Cpath fill='%2314B8A6' d='M6 9h4v1H6z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="lockup" href="./" aria-label="Mason, home"><svg class="mk" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="#F96039"><rect x="0" y="0" width="2" height="1" style="--r:0"/><rect x="1" y="1" width="2" height="1" style="--r:0"/><rect x="1" y="2" width="2" height="1" style="--r:1"/><rect x="2" y="3" width="2" height="1" style="--r:1"/><rect x="3" y="4" width="2" height="1" style="--r:2"/><rect x="2" y="5" width="2" height="1" style="--r:2"/><rect x="1" y="6" width="2" height="1" style="--r:3"/><rect x="1" y="7" width="2" height="1" style="--r:3"/><rect x="0" y="8" width="2" height="1" style="--r:4"/></g><rect class="cur" x="6" y="9" width="4" height="1"/></svg><span>Mason</span></a>
+    <nav aria-label="Pages"><a href="./" aria-current="page">Overview</a><a href="how-it-works/">How it works</a><a href="run-it-your-way/">Run it your way</a><a href="https://documentation.lexsi.ai/mason">Docs</a></nav>
+    <div class="r"><a class="btn sm" href="https://documentation.lexsi.ai/mason/get-started/install">Get started</a></div>
+  </div>
+</header>
+<main id="main">
+<section class="hero" data-anim>
+  <div class="wrap">
+    <div class="scr" id="scr">
+      <div class="scr-h" aria-hidden="true"><span><b>Mason</b> / bank-ledger-demo [main]</span><span>local · Lexsi [Demo]</span></div>
+      <div class="start">
+        <div class="big-mark" aria-hidden="true"><svg class="mk" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="#F96039"><rect x="0" y="0" width="2" height="1" style="--r:0"/><rect x="1" y="1" width="2" height="1" style="--r:0"/><rect x="1" y="2" width="2" height="1" style="--r:1"/><rect x="2" y="3" width="2" height="1" style="--r:1"/><rect x="3" y="4" width="2" height="1" style="--r:2"/><rect x="2" y="5" width="2" height="1" style="--r:2"/><rect x="1" y="6" width="2" height="1" style="--r:3"/><rect x="1" y="7" width="2" height="1" style="--r:3"/><rect x="0" y="8" width="2" height="1" style="--r:4"/></g><rect class="cur" x="6" y="9" width="4" height="1"/></svg><span class="wm">Mason</span></div>
+        <h1>Real work from the open models your organization runs.</h1>
+        <p class="lede">Mason is a coding agent with a harness built for open models. The keys, the cost and every model call stay under your organization's control.</p>
+        <div class="ask">
+          <div class="ask-l" aria-hidden="true"><span class="g">&gt;</span><span>pick a task</span><span class="caret"></span></div>
+          <div class="tasks" role="group" aria-label="Replay a real session">
+            <button class="task" type="button">Fix the interest rounding bug</button>
+            <button class="task" type="button">Where did we get to?</button>
+            <button class="task" type="button">How are fees calculated?</button>
+          </div>
+        </div>
+      </div>
+      <div class="term-b" aria-hidden="true"></div>
+      <button class="btn ghost sm again" id="again" type="button">Pick another task</button>
+    </div>
+    <p class="why" id="why"><b>Why unverified?</b> Mason calls a turn complete only when it has its own evidence that the work passes. It could not confirm that here, so the turn ends unverified, not complete.</p>
+    <p class="sr" id="scr-live" aria-live="polite"></p>
+    <p class="note">Each task replays a real session on the demo repository bank-ledger-demo. Replies are cut short.</p>
+  </div>
+</section>
+
+<section class="sec" id="open" aria-labelledby="open-h">
+  <div class="wrap split" style="align-items:start">
+    <div class="head">
+      <h2 id="open-h">Built for open models</h2>
+      <p>Smaller models break tool calls, stall and run out of room. The harness catches each of these as it happens and keeps the work going.</p>
+    </div>
+    <dl class="fix">
+      <div><dt>A tool call written as plain text</dt><dd>Mason recovers it and runs it through the same permission check</dd></div>
+      <div><dt>A reply cut off at the length limit</dt><dd>Mason asks the model to continue</dd></div>
+      <div><dt>The same call, again and again</dt><dd>Mason warns, then blocks it</dd></div>
+      <div><dt>The same failure, several times</dt><dd>Mason tells the model to change tactic</dd></div>
+      <div><dt>Files changed, no finish</dt><dd>Mason asks the model to finish properly, as in the fix above</dd></div>
+      <div><dt>A model that goes quiet</dt><dd>Mason retries and tells you what it is doing</dd></div>
+      <div><dt>Each model's limits</dt><dd>Context window, reply length, temperature and reasoning effort are set per model</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="memory" aria-labelledby="mem-h" data-anim>
+  <div class="wrap">
+    <div class="head">
+      <h2 id="mem-h">Long sessions without losing the thread</h2>
+      <p>Drag through the fix above. Hours into a session, Mason still knows the goal, what has changed and what is left, while what the model reads stays small.</p>
+      <p class="sub">Each session starts by recalling project memory: your corrections and project facts. <code>/memory status</code> shows what is recalled and <code>/forget</code> makes Mason forget one.</p>
+    </div>
+    <div class="mem" id="mem">
+      <div class="mem-g" aria-hidden="true">
+        <div class="col"><h4>The session</h4>
+          <div class="turn">read the issue and the policy</div><div class="turn">read interest.py and its tests</div><div class="turn">create the branch</div><div class="turn">edit interest.py</div><div class="turn">add a regression test</div><div class="turn">run the tests</div><div class="turn">commit</div>
+          <div class="meter"><small>Session length</small><span class="bar" id="mem-s"><i></i></span></div></div>
+        <div class="col"><h4>What Mason keeps</h4>
+          <div class="mchip rec">goal: round interest half up</div><div class="mchip rec">files: interest.py, test_interest.py</div><div class="mchip rec">decision: compute in Decimal</div><div class="mchip rec">open: commit on a local branch</div></div>
+        <div class="col view"><h4>What the model reads</h4>
+          <div class="mchip ck" data-at="6">earlier turns, summed up</div>
+          <div class="mchip rec" data-at="1">what Mason keeps</div>
+          <div class="mchip" data-at="1" data-until="6">the turns so far</div>
+          <div class="mchip" data-at="6">the latest turns</div>
+          <div class="meter"><small>Context the model reads</small><span class="bar t" id="mem-v"><i></i></span></div></div>
+      </div>
+      <label class="scrub"><span>First turn</span><input type="range" id="mem-r" min="1" max="7" step="1" value="7" aria-label="Turns into the session"><span>Last turn</span></label>
+    </div>
+    <p class="note">A diagram of the fix above, not a recording.</p>
+  </div>
+</section>
+
+<section class="sec" id="checked" aria-labelledby="chk-h">
+  <div class="wrap split">
+    <div class="head">
+      <h2 id="chk-h">Honest about the outcome</h2>
+      <p>Mason calls a turn complete only when it has its own evidence that the work passes. The model's word is not enough.</p>
+      <p class="sub">A review report also lists the files it did not open.</p>
+    </div>
+    <div class="stat" id="stat">
+      <div class="stat-tabs" role="tablist" aria-label="Turn statuses">
+        <button role="tab" type="button" style="--c:var(--ok)" aria-controls="stat-o">complete</button>
+        <button role="tab" type="button" style="--c:var(--warn)" aria-controls="stat-o">partial</button>
+        <button role="tab" type="button" style="--c:var(--demi)" aria-controls="stat-o">unverified</button>
+        <button role="tab" type="button" style="--c:var(--err)" aria-controls="stat-o">failed</button>
+      </div>
+      <div class="stat-o" id="stat-o" role="tabpanel" aria-live="polite"><div id="stat-line"></div><p id="stat-say"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="control" aria-labelledby="control-h">
+  <div class="wrap split">
+    <div class="head">
+      <h2 id="control-h">Careful on your machine</h2>
+      <p>Tools run on your machine, on the files in your repository. Answer the prompt, then try <code>/undo</code>.</p>
+      <p class="sub">By default the terminal runs edits and lower-risk commands without asking. <code>/permissions</code> switches to Gated, which asks every time.</p>
+    </div>
+    <div class="ctl" id="ctl">
+      <div class="term-h"><span><b>Mason</b> / bank-ledger-demo</span><span>Permission required</span></div>
+      <div class="ctl-b">
+        <div class="file">Edit src/ledger/interest.py</div>
+        <div class="diff" id="ctl-diff" aria-hidden="true"><div class="m">-from decimal import Decimal</div><div class="p">+from decimal import Decimal, ROUND_HALF_UP</div></div>
+        <div class="q" id="ctl-q">Do you want to proceed?</div>
+        <div class="pick" role="group" aria-labelledby="ctl-q">
+          <button type="button" aria-pressed="false">Allow once</button>
+          <button type="button" aria-pressed="false">Allow always</button>
+          <button type="button" aria-pressed="false">Deny once</button>
+          <button type="button" aria-pressed="false">Suggest a change</button>
+        </div>
+        <div class="out" id="ctl-out" aria-live="polite">Waiting for your answer.</div>
+        <button class="undo-btn" id="ctl-undo" type="button" disabled>/undo</button>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <dl class="fix safe">
+      <div><dt>Shell commands</dt><dd>Run in an OS sandbox on macOS and Linux. Windows has none</dd></div>
+      <div><dt>A repository's git hooks</dt><dd>Switched off for the git commands Mason runs</dd></div>
+      <div><dt>Hook scripts a repository ships for Mason</dt><dd>Run only after you approve that exact content</dd></div>
+      <div><dt>An unfamiliar repository</dt><dd>Mason asks before it follows the repository's own instructions</dd></div>
+      <div><dt>Your API keys and tokens</dt><dd>Kept out of the commands Mason runs, on every OS</dd></div>
+      <div><dt>An approval</dt><dd>Covers the exact command you saw. No answer, a dropped connection or a timeout means it does not run</dd></div>
+      <div><dt>A dropped connection</dt><dd>The session picks up where it left off, and no tool call runs twice</dd></div>
+      <div><dt>Sending a credential file out, or a delete git can't undo</dt><dd>Needs a typed confirmation</dd></div>
+      <div><dt><code>/undo</code></dt><dd>Restores Mason's file edits from a journal on your machine. Shell commands stay as they are</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec" id="org" aria-labelledby="org-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="org-h">For your organization</h2>
+      <p>Your organization gets its own Mason server, hosted by Lexsi. Prompts and tool results pass through it. Model keys never reach developer machines, and the dashboard shows every model call.</p>
+    </div>
+    <div class="route" id="route">
+      <div class="node"><h3><i style="--c:var(--brand)"></i>Your machine</h3><ul><li>The terminal, VS Code or the SDK</li><li>Reads and edits your files</li><li>Runs commands in your repository</li></ul></div>
+      <div class="node"><h3><i style="--c:var(--teal)"></i>Your Mason server</h3><ul><li>Runs the agent</li><li>Holds the provider keys</li><li>Keeps your sessions and the call record</li><li>Stops when idle or on a schedule you set</li></ul></div>
+      <div class="node"><h3><i style="--c:var(--demi)"></i>The model</h3><ul><li>An open model on a GPU Lexsi starts for you</li><li>A provider, with your key</li><li>Any OpenAI-compatible server you run</li></ul></div>
+      <div class="wire" aria-hidden="true"><b></b><b class="back"></b></div>
+    </div>
+    <div class="three org">
+      <div style="--c:var(--brand)"><h3>Every call on record</h3><p>Each model call with its tokens, latency and cost, by user, model and provider.</p></div>
+      <div style="--c:var(--teal)"><h3>One sign-in</h3><p>One Lexsi access token covers the terminal, VS Code and the SDK.</p></div>
+      <div style="--c:var(--demi)"><h3>Your models</h3><p>Admins choose which models the project offers. Developers pick from those.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ways" aria-labelledby="ways-h" data-anim>
+  <div class="wrap">
+    <div class="head">
+      <h2 id="ways-h">More than chat</h2>
+      <p>The same agent in the terminal, in VS Code and from your own code.</p>
+    </div>
+    <div class="seg" role="tablist" aria-label="Ways to run Mason">
+      <button role="tab" type="button" aria-controls="pane-0">Terminal</button>
+      <button role="tab" type="button" aria-controls="pane-1">VS Code</button>
+      <button role="tab" type="button" aria-controls="pane-2">SDK</button>
+    </div>
+    <div class="stage">
+      <div class="pane" id="pane-0" role="tabpanel"><div class="pane-g">
+        <div class="term" id="way-term" role="img" aria-label="A short Mason session in the terminal: it recalls the project, checks the branch, runs the tests and reports what is left.">
+        <div class="term-h" aria-hidden="true"><span><b>Mason</b> / bank-ledger-demo</span><span>local · Lexsi [Demo]</span></div>
+        <div class="term-b" aria-hidden="true"></div>
+      </div>
+        <div><p><code>mason-tui</code> holds the chat, approvals, sessions and models in one full-screen app. Type while Mason works and your message goes to the running turn.</p><a href="https://documentation.lexsi.ai/mason/tui/overview">Terminal guide</a></div>
+      </div></div>
+      <div class="pane" id="pane-1" role="tabpanel"><div class="pane-g">
+        <div class="shot"><img src="assets/vscode.webp" width="600" height="850" loading="lazy" alt="Mason in VS Code with sample data: a chat turn, and an approval card for a patch to two files."></div>
+        <div><p>Chat in the side bar. Keep or reject each change in the real editor before anything is written. Install it from the <a href="https://marketplace.visualstudio.com/items?itemName=LexsiLabs.lexsi-mason">VS Code Marketplace</a>.</p><a href="https://documentation.lexsi.ai/mason/vscode/overview">VS Code guide</a></div>
+      </div></div>
+      <div class="pane" id="pane-2" role="tabpanel"><div class="pane-g">
+        <div class="term" id="sdk-term" role="img" aria-label="Code that runs Mason from Python and from TypeScript with the task: fix the failing test.">
+        <div class="term-h" aria-hidden="true"><span><b>Mason</b> SDK</span><span>Python · TypeScript</span></div>
+        <div class="term-b" aria-hidden="true"></div>
+      </div>
+        <div><p>Run Mason from Python or TypeScript and get typed results back. Add your own tools, replay a session or gate CI on a security scan. Tools still run on your machine. On PyPI and npm, in alpha.</p><a href="https://documentation.lexsi.ai/mason/sdk/overview">SDK guide</a></div>
+      </div></div>
+    </div>
+    <div class="cmds more">
+      <div><code>/review</code><p>Your changes, a branch, a pull request or the whole repository. A verdict, findings by severity, the files it did not open, and pass or fail against your own acceptance scenarios; one it could not check is never shown as passed. It posts to a pull request only when you say so.</p></div>
+      <div><code>/vuln-scan</code><p>Scan the project for one class of security flaw.</p></div>
+      <div><code>/spawn</code><p>Hand a side task to a helper with a fresh context.</p></div>
+      <div><code>/goal</code> <code>/loop</code><p>Set a goal with acceptance criteria and let Mason work through rounds.</p></div>
+      <div><code>mason-tui run</code><p>Headless runs for scripts and CI: exit codes, JSON output, and caps on turns, tokens, cost and time. It stops if the model that answers is not the one you named.</p></div>
+      <div><code>/mode</code> <code>/worktree</code><p>Plan or ask without editing, or work in a separate git worktree away from your real tree.</p></div>
+      <div><code>/sessions</code> <code>/model</code><p>Resume, fork or export a session, including one started in another client, and switch models between turns.</p></div>
+      <div><code>/onboard</code><p>Teach Mason a library, including your own, so its edits follow that library's real API rather than the model's memory of it.</p></div>
+      <div><code>/cost</code><p>Tokens and cost for each turn.</p></div>
+      <div><code>mason-tui acp</code><p>Mason as an agent inside editors that speak the Agent Client Protocol.</p></div>
+      <div><b>MCP, skills and hooks</b><p>Connect tool servers, local or remote with sign-in, add skills and your own commands, and deny tool calls with your own hooks.</p></div>
+      <div><b>Your existing setup</b><p>Mason reads the instruction files your repository already has, and <code>mason-tui import</code> brings your MCP servers and slash commands over from Claude Code or Cursor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="switch" aria-labelledby="switch-h">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="switch-h">Features you switch on</h2>
+      <p>Built and in the product. Each one is off until you or your admin turn it on.</p>
+    </div>
+    <div class="three">
+      <div style="--c:var(--brand)"><h3>Repo-wide questions</h3><p>Answers to questions that span many files, cited by file and line. Your admin switches it on.</p></div>
+      <div style="--c:var(--teal)"><h3>Graph memory</h3><p>Links what Mason has learned across sessions, so related facts are recalled together. Your admin switches it on.</p></div>
+      <div style="--c:var(--demi)"><h3>Parallel board<em class="soon">Preview</em></h3><p>Splits a job into cards, with one worker per git worktree and a board to follow them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ready" aria-labelledby="ready-h">
+  <div class="wrap split" style="align-items:start">
+    <div class="head">
+      <h2 id="ready-h">What is ready today</h2>
+      <p>Mason is new. This is where each part stands.</p>
+    </div>
+    <dl class="kv">
+      <div><dt>Terminal</dt><dd>Available on macOS, Linux and Windows.</dd></div>
+      <div><dt>VS Code</dt><dd>On the VS Code Marketplace, as Lexsi Mason.</dd></div>
+      <div><dt>SDK</dt><dd>Python on PyPI and TypeScript on npm, in alpha.</dd></div>
+      <div><dt>Shell sandbox</dt><dd>macOS and Linux. Windows has none.</dd></div>
+      <div><dt>Local mode</dt><dd>None. The agent always runs on your Mason server.</dd></div>
+      <div><dt>Benchmarks</dt><dd>None published yet.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="cta" id="start" aria-labelledby="start-h">
+  <div class="wrap">
+    <div>
+      <h2 id="start-h">Start with a Lexsi account</h2>
+      <p class="lede">Mason runs on your organization's Mason server, hosted by Lexsi. You start it from the Lexsi dashboard.</p>
+      <div class="btns">
+        <a class="btn" href="https://documentation.lexsi.ai/mason/get-started/install">Get started</a>
+        <a class="btn ghost" href="https://lexsi.ai/contact-us">Request early access</a>
+      </div>
+    </div>
+    <ol class="steps" aria-label="How to start">
+      <li><b>Sign in to the Lexsi dashboard</b> and pick your organization.</li>
+      <li><b>Start your Mason server</b> from the Mason page.</li>
+      <li><b>Install Mason</b> with the command on that page, then sign in.</li>
+    </ol>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="big"><svg class="mk" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true" focusable="false"><g fill="#F96039"><rect x="0" y="0" width="2" height="1" style="--r:0"/><rect x="1" y="1" width="2" height="1" style="--r:0"/><rect x="1" y="2" width="2" height="1" style="--r:1"/><rect x="2" y="3" width="2" height="1" style="--r:1"/><rect x="3" y="4" width="2" height="1" style="--r:2"/><rect x="2" y="5" width="2" height="1" style="--r:2"/><rect x="1" y="6" width="2" height="1" style="--r:3"/><rect x="1" y="7" width="2" height="1" style="--r:3"/><rect x="0" y="8" width="2" height="1" style="--r:4"/></g><rect class="cur" x="6" y="9" width="4" height="1"/></svg><span>Mason</span></div>
+    <div class="top">
+      <a href="https://lexsi.ai/" aria-label="Lexsi Labs"><svg aria-hidden="true" focusable="false" viewBox="0 0 119 21" fill="none"><path d="M17.6219 8.70493H23.4959V14.5082H17.6219V8.70493Z" fill="#FF4B0A"/><path d="M17.6219 14.5186V20.3115H2.93699L0 17.4098V0H2.93699L5.87398 2.90165V14.5186H17.6219Z" fill="#FF4B0A"/><path d="M33.6516 20.0332V0H35.975V20.0332H33.6516ZM34.8416 20.0332V18.0299H46.4584V20.0332H34.8416Z" fill="currentColor"/><path d="M54.1379 20.3115C52.759 20.3115 51.5407 19.9961 50.4829 19.3655C49.4251 18.7162 48.594 17.8351 47.9895 16.7222C47.3851 15.6092 47.0829 14.3293 47.0829 12.8825C47.0829 11.4356 47.3756 10.165 47.9612 9.07061C48.5656 7.95765 49.4062 7.0951 50.4829 6.48298C51.5596 5.87085 52.7968 5.56479 54.1946 5.56479C55.5357 5.56479 56.6974 5.8523 57.6796 6.42733C58.6807 7.00236 59.4457 7.80925 59.9746 8.84801C60.5224 9.88677 60.7963 11.111 60.7963 12.5208C60.7963 12.7063 60.7869 12.8825 60.768 13.0494C60.768 13.2164 60.7491 13.4019 60.7113 13.6059H48.7829V11.7417H59.323L58.5863 12.7712C58.5863 11.0647 58.1991 9.75693 57.4246 8.84801C56.6691 7.92055 55.5924 7.45682 54.1946 7.45682C52.759 7.45682 51.5973 7.94837 50.7096 8.93149C49.8407 9.89605 49.4062 11.2038 49.4062 12.8547C49.4062 14.5426 49.8407 15.8967 50.7096 16.917C51.5973 17.9186 52.7779 18.4194 54.2513 18.4194C55.1768 18.4194 55.989 18.2247 56.6879 17.8351C57.3868 17.4271 57.8968 16.852 58.218 16.1101H60.3713C59.8991 17.4085 59.1057 18.438 57.9913 19.1985C56.8957 19.9405 55.6113 20.3115 54.1379 20.3115Z" fill="currentColor"/><path d="M72.4498 20.0332L67.6615 13.439L61.9381 5.84303H64.5731L68.9931 11.9365L75.0849 20.0332H72.4498ZM67.8031 12.0478L72.3365 5.84303H74.8865L68.9931 13.5503L67.8031 12.0478ZM68.7665 13.5781L63.8648 20.0332H61.2864L67.6615 11.9921L68.7665 13.5781Z" fill="currentColor"/><path d="M81.9507 20.3115C80.1751 20.3115 78.7584 19.9127 77.7006 19.115C76.6428 18.2989 76.0384 17.1488 75.8873 15.6649H78.069C78.2012 16.5738 78.6073 17.2694 79.2873 17.7517C79.9673 18.234 80.874 18.4751 82.0073 18.4751C83.0085 18.4751 83.7924 18.2896 84.359 17.9186C84.9257 17.5476 85.209 17.019 85.209 16.3327C85.209 15.8504 85.0485 15.433 84.7274 15.0806C84.4063 14.7096 83.764 14.4035 82.8007 14.1624L80.4773 13.5781C79.1551 13.2442 78.1634 12.7341 77.5023 12.0478C76.8412 11.3429 76.5106 10.5082 76.5106 9.54361C76.5106 8.31936 76.9734 7.35479 77.899 6.64992C78.8245 5.9265 80.0807 5.56479 81.6673 5.56479C83.2351 5.56479 84.5101 5.93577 85.4924 6.67775C86.4746 7.41972 87.0318 8.4492 87.1641 9.7662H84.9824C84.8502 9.00568 84.4913 8.42138 83.9057 8.0133C83.3201 7.60521 82.5457 7.40117 81.5823 7.40117C80.6568 7.40117 79.939 7.57739 79.429 7.92982C78.919 8.26371 78.664 8.74599 78.664 9.37667C78.664 9.85895 78.8434 10.2763 79.2023 10.6287C79.5801 10.9812 80.2034 11.278 81.0723 11.5191L83.339 12.1312C84.6802 12.4837 85.6907 13.0216 86.3707 13.745C87.0507 14.4684 87.3907 15.3403 87.3907 16.3605C87.3907 17.6033 86.9091 18.5771 85.9457 19.282C84.9824 19.9683 83.6507 20.3115 81.9507 20.3115Z" fill="currentColor"/><path d="M90.0957 20.0332V5.84303H92.3624V20.0332H90.0957ZM89.9257 2.61545V0H92.5324V2.61545H89.9257Z" fill="currentColor"/><path d="M96.2224 20.0332V17.1674H99.1408V20.0332H96.2224Z" fill="currentColor"/><path d="M110.891 20.0332C110.815 19.7179 110.759 19.3562 110.721 18.9481C110.702 18.54 110.692 18.0206 110.692 17.39H110.551V10.6009C110.551 9.52506 110.296 8.73672 109.786 8.23589C109.295 7.71651 108.492 7.45682 107.377 7.45682C106.282 7.45682 105.404 7.67941 104.742 8.12459C104.1 8.55122 103.741 9.16335 103.666 9.96097H101.484C101.578 8.58832 102.164 7.51246 103.241 6.73339C104.317 5.95432 105.725 5.56479 107.462 5.56479C109.257 5.56479 110.589 5.98215 111.457 6.81687C112.326 7.65158 112.761 8.90366 112.761 10.5731V17.39C112.761 17.798 112.789 18.2247 112.846 18.6699C112.903 19.0965 112.978 19.551 113.072 20.0332H110.891ZM105.932 20.3115C104.44 20.3115 103.25 19.959 102.362 19.2542C101.493 18.5307 101.059 17.5476 101.059 16.3048C101.059 15.062 101.493 14.0975 102.362 13.4111C103.231 12.7248 104.497 12.2425 106.159 11.9643L111.202 11.1296V12.966L106.499 13.6894C105.441 13.8563 104.639 14.1346 104.091 14.5241C103.543 14.9136 103.269 15.4794 103.269 16.2214C103.269 16.9448 103.515 17.492 104.006 17.863C104.516 18.234 105.262 18.4194 106.244 18.4194C107.51 18.4194 108.539 18.1412 109.332 17.5847C110.145 17.0097 110.551 16.2677 110.551 15.3588L110.919 17.3343C110.617 18.2803 110.022 19.013 109.134 19.5324C108.265 20.0518 107.198 20.3115 105.932 20.3115Z" fill="currentColor"/><path d="M116.563 20.0332V5.84303H118.83V20.0332H116.563ZM116.393 2.61545V0H119V2.61545H116.393Z" fill="currentColor"/></svg></a>
+      <nav aria-label="Footer">
+        <a href="./">Overview</a><a href="how-it-works/">How it works</a><a href="run-it-your-way/">Run it your way</a>
+        <a href="https://documentation.lexsi.ai/mason">Docs</a><a href="https://lexsi.ai/contact-us">Contact</a><a href="https://lexsi.ai/terms-and-conditions">Terms</a><a href="https://lexsi.ai/privacy-policy">Privacy</a>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>Lexsi Labs Software License (LSAL) v2.0 (Mason). Mason is proprietary: use requires a Lexsi account. <a href="https://github.com/Lexsi-Labs/Mason/blob/main/LICENSE.md">LICENSE.md</a></p>
+      <p>&copy; 2026 Lithasa Technologies Pvt. Ltd.</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

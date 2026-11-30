@@ -1,0 +1,33 @@
+name: prodignore-guard
+
+# main holds user docs only. Fails if any tracked file matches a path in .prodignore.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: No .prodignore path is tracked
+        run: |
+          set -euo pipefail
+          [ -f .prodignore ] || { echo "::error::.prodignore is missing"; exit 1; }
+          specs=()
+          while IFS= read -r l; do specs+=("$l"); done < <(grep -Ev '^[[:space:]]*(#|$)' .prodignore || true)
+          [ "${#specs[@]}" -gt 0 ] || { echo "::error::.prodignore lists no paths"; exit 1; }
+          found=$(git ls-files -- "${specs[@]}")
+          if [ -n "$found" ]; then
+            echo "::error::paths listed in .prodignore are on this tree:"
+            echo "$found"
+            exit 1
+          fi
+          echo "ok: none of ${#specs[@]} .prodignore paths is tracked"

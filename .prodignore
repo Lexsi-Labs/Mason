@@ -1,0 +1,5 @@
+# Paths that must never be on main (git pathspecs, one per line).
+# main holds user docs only. The prodignore-guard workflow fails a push to
+# main, or a pull request into it, if any tracked file matches a line here.
+internal/
+mason.yaml
