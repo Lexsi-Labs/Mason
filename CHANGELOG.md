@@ -5,7 +5,7 @@
 | Part | Version | Get it |
 | --- | --- | --- |
 | `mason-tui`, the terminal app and `mason-tui run` | 2.0.0 | The install command on the Mason page of your Lexsi dashboard. macOS, Linux and Windows. |
-| Lexsi Mason for VS Code | 2.0.0 | `lexsi-mason-2.0.0.vsix` on the [release page](https://github.com/Lexsi-Labs/Mason/releases/tag/v2.0.0), with its `.sha256`. |
+| Lexsi Mason for VS Code | 2.0.0 | `LexsiLabs.lexsi-mason` on the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=LexsiLabs.lexsi-mason). |
 | Lexsi Mason SDK, Python | 2.0.0 | `pip install lexsi-mason` (Python 3.11 or newer), imported as `mason_sdk`. |
 | Lexsi Mason SDK, TypeScript | 2.0.0 | `npm install @lexsi/lexsi-mason` (Node 20 or newer). |
 

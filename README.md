@@ -52,7 +52,7 @@ Need the full walkthrough? [Quickstart guide](https://documentation.lexsi.ai/mas
 
 ### VS Code and the SDK
 
-- **VS Code:** download `lexsi-mason-<version>.vsix` and its `.sha256` from the [latest release](https://github.com/Lexsi-Labs/Mason/releases/latest), check the checksum, then run `code --install-extension lexsi-mason-<version>.vsix`. [Install and sign in](https://documentation.lexsi.ai/mason/vscode/install-and-sign-in)
+- **VS Code:** install **Lexsi Mason** from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=LexsiLabs.lexsi-mason), or run `code --install-extension LexsiLabs.lexsi-mason`. [Install and sign in](https://documentation.lexsi.ai/mason/vscode/install-and-sign-in)
 - **Python SDK:** `pip install lexsi-mason`, imported as `mason_sdk`. [Install the Mason SDK](https://documentation.lexsi.ai/mason/sdk/installation)
 - **TypeScript SDK:** `npm install @lexsi/lexsi-mason`.
 
