@@ -26,8 +26,8 @@ mason-tui run --model <model> --output-format json "fix the failing test"
 | `--config <json or file>` | none | Start-frame config: inline JSON if it starts with `{`, else a file holding a JSON object. `--model`, `--provider` and `--permissions` win over it. |
 | `--output-format` | `text` | `text` (the reply), `json` (one result line), `stream-json` (every frame and the result last), `events` (typed lines). |
 | `--input-format` | `text` | `stream-json` reads commands from stdin. It needs `--output-format stream-json` or `events`. |
-| `--resume <session id>` | none | Resume that session. The task is then optional. |
-| `-c`, `--continue` | off | Resume the last `run` session in this project. Cannot be combined with `--resume`. |
+| `--resume <session id>` | none | Resume that session and send it the task. A task is required (an argument, a task piped on stdin, or a `submit` line with `--input-format stream-json`): a `--resume` with nothing to send exits `2`. |
+| `-c`, `--continue` | off | Resume the last `run` session in this project. The task is then optional. Cannot be combined with `--resume`. |
 | `--tag <text>` | none | A label stored on the server's run log (at most 128 characters), echoed in the result's `tag`. |
 | `--trust-project` | off | Follow the repository's `AGENTS.md` / `CLAUDE.md` and load its `.mason` skills. |
 | `--scratchpad` | off | Ask for the session scratchpad. Without it a headless run has none. |
